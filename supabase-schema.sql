@@ -1,0 +1,26 @@
+CREATE TABLE IF NOT EXISTS public.users (
+  id TEXT PRIMARY KEY,
+  username TEXT UNIQUE NOT NULL,
+  hash TEXT NOT NULL,
+  admin INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS public.gerentes (
+  id TEXT PRIMARY KEY,
+  nome TEXT NOT NULL,
+  tel TEXT,
+  banco TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS public.visitas (
+  id TEXT PRIMARY KEY,
+  gerente_id TEXT NOT NULL REFERENCES public.gerentes(id) ON DELETE CASCADE,
+  data TEXT NOT NULL,
+  hora TEXT,
+  status TEXT NOT NULL,
+  obs TEXT
+);
+
+ALTER TABLE public.users ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.gerentes ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.visitas ENABLE ROW LEVEL SECURITY;
