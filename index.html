@@ -33,7 +33,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 /* Cabeçalho */
 header.top{background:radial-gradient(900px 260px at 85% -40%,rgba(141,181,236,.28),transparent 70%),linear-gradient(135deg,#0b1a2e 0%,#102239 55%,#16325a 100%);border-bottom:3px solid var(--sky)}
-.top-in{max-width:1120px;margin:0 auto;padding:16px 24px 58px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.top-in{max-width:1240px;margin:0 auto;padding:16px 24px 58px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:18px}
 .brand img{height:56px;width:auto;display:block;border-radius:6px}
 .brand>div{border-left:1px solid rgba(255,255,255,.2);padding-left:18px}
@@ -44,7 +44,8 @@ header.top h1{color:#fff;font-size:24px;font-weight:700}
 #whoami:empty{display:none}
 header.top .btn{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.3)}
 header.top .btn:hover{background:rgba(255,255,255,.18)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px 64px}
+.wrap{max-width:1240px;width:100%;flex:1;margin:0 auto;padding:0 24px 32px}
+#app{min-height:100vh;display:flex;flex-direction:column}
 
 /* Botões */
 .btn{border:1px solid var(--line);background:var(--surface);padding:9px 16px;border-radius:10px;cursor:pointer;font-weight:600;font-size:14px;transition:background .15s,transform .15s,box-shadow .15s}
@@ -56,18 +57,38 @@ header.top .btn:hover{background:rgba(255,255,255,.18)}
 .btn.danger:hover{background:color-mix(in srgb,var(--danger) 10%,transparent);border-color:var(--danger)}
 
 /* Indicadores */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:-36px 0 28px;position:relative}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:0 0 24px}
 .stat{--c:var(--accent);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
 .stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
 .stat:nth-child(2){--c:#3a8fd9}.stat:nth-child(3){--c:var(--danger)}.stat:nth-child(4){--c:var(--ok)}
 .stat b{display:block;font:700 34px/1.1 "Bricolage Grotesque",sans-serif;color:var(--text)}
 .stat span{color:var(--muted);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
 
-/* Abas */
-.tabs{display:inline-flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:22px;box-shadow:var(--shadow)}
-.tab{background:none;border:0;padding:9px 22px;cursor:pointer;font-weight:600;color:var(--muted);border-radius:10px;transition:background .15s,color .15s}
-.tab:hover{color:var(--text)}
+/* Menu lateral fixo */
+.shell{display:grid;grid-template-columns:224px minmax(0,1fr);gap:24px;margin-top:-36px;position:relative;z-index:1;align-items:start}
+.side{position:sticky;top:20px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;gap:4px}
+.tab{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;padding:12px 14px;cursor:pointer;font-weight:600;color:var(--muted);border-radius:12px;transition:background .15s,color .15s}
+.tab svg{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tab:hover{color:var(--text);background:var(--surface-2)}
 .tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);box-shadow:0 3px 10px rgba(28,74,133,.3)}
+.dash{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;align-items:start}
+.bar{display:grid;grid-template-columns:128px 1fr 26px;gap:10px;align-items:center;margin:14px 0 0;font-size:14px}
+.bar .tr{background:var(--surface-2);border:1px solid var(--line);border-radius:99px;height:12px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--bk)}
+.bar b{text-align:right}
+.fh{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.av.lg{width:64px;height:64px;font-size:22px}
+.fname{font:700 24px "Bricolage Grotesque",sans-serif;letter-spacing:-.015em}
+.fstats{display:flex;gap:10px;margin-left:auto;flex-wrap:wrap}
+.fstats div{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:8px 16px;text-align:center;min-width:84px}
+.fstats b{display:block;font:700 22px "Bricolage Grotesque",sans-serif}
+.fstats span{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.ficha-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0;align-items:start}
+.otext{white-space:pre-wrap;margin-top:4px;font-size:14.5px;overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.foot{text-align:center;font-size:12px;color:var(--muted);padding:6px 16px 22px;opacity:.9}
+.auth{position:relative}
+.auth .foot{position:absolute;left:0;right:0;bottom:0;color:#9fb4cf}
 
 /* Cartões e formulários */
 .grid{display:grid;grid-template-columns:360px 1fr;gap:24px;align-items:start}
@@ -112,8 +133,11 @@ dialog::backdrop{background:rgba(8,18,31,.6);backdrop-filter:blur(2px)}
 
 .link{background:none;border:0;color:var(--accent);cursor:pointer;font-weight:600;font-size:13px;padding:14px 0 0;width:100%;text-align:center}
 .link:hover{text-decoration:underline}
-@media(max-width:900px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.top-in{padding-bottom:52px}.brand>div{border:0;padding:0}.stat b{font-size:28px}.tab{padding:9px 14px}.item .acts{width:100%}}
+@media(max-width:900px){.grid,.dash,.ficha-grid{grid-template-columns:1fr}.fstats{margin-left:0}.stats{grid-template-columns:repeat(2,1fr)}
+  .shell{grid-template-columns:1fr;gap:16px}
+  .side{top:0;z-index:20;flex-direction:row;border-radius:14px}
+  .tab{justify-content:center;padding:11px 10px}}
+@media(max-width:560px){.top-in{padding-bottom:52px}.brand>div{border:0;padding:0}.stat b{font-size:28px}.tab{gap:8px;font-size:14px}.item .acts{width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -143,6 +167,7 @@ dialog::backdrop{background:rgba(8,18,31,.6);backdrop-filter:blur(2px)}
       </div>
     </form>
   </div>
+  <footer class="foot">Desenvolvido por Wagner Borges</footer>
 </div>
 <div id="app" hidden>
 <header class="top">
@@ -163,16 +188,31 @@ dialog::backdrop{background:rgba(8,18,31,.6);backdrop-filter:blur(2px)}
   </div>
 </header>
 <div class="wrap">
+ <div class="shell">
+  <nav class="side" role="tablist" aria-label="Menu principal">
+    <button class="tab" role="tab" id="tab-dashboard" aria-selected="true" data-view="dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</button>
+    <button class="tab" role="tab" id="tab-gerentes" aria-selected="false" data-view="gerentes"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.4c2.2.7 3.5 2.6 3.5 5.6"/></svg>Gerentes</button>
+    <button class="tab" role="tab" id="tab-visitas" aria-selected="false" data-view="visitas"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="m9 15 2 2 4-4"/></svg>Visitas</button>
+  </nav>
+  <div class="content">
 
-  <section class="stats" id="stats"></section>
-
-  <div class="tabs" role="tablist">
-    <button class="tab" role="tab" id="tab-gerentes" aria-selected="true" data-view="gerentes">Gerentes</button>
-    <button class="tab" role="tab" id="tab-visitas" aria-selected="false" data-view="visitas">Visitas</button>
-  </div>
+  <!-- DASHBOARD -->
+  <main id="view-dashboard">
+    <section class="stats" id="stats"></section>
+    <div class="dash">
+      <section class="card">
+        <h2>Próximas visitas</h2>
+        <div class="list" id="dProx" style="margin-top:14px"></div>
+      </section>
+      <section class="card">
+        <h2>Gerentes por banco</h2>
+        <div id="dBancos"></div>
+      </section>
+    </div>
+  </main>
 
   <!-- GERENTES -->
-  <main id="view-gerentes" class="grid">
+  <main id="view-gerentes" class="grid" hidden>
     <section class="card">
       <h2 id="gTitle">Novo gerente</h2>
       <form id="gForm" autocomplete="off">
@@ -242,7 +282,51 @@ dialog::backdrop{background:rgba(8,18,31,.6);backdrop-filter:blur(2px)}
     </section>
   </main>
 
+  <!-- FICHA DO GERENTE -->
+  <main id="view-ficha" hidden>
+    <button class="btn" id="fVoltar" type="button" style="margin-bottom:18px">← Voltar para Gerentes</button>
+    <div class="card" id="fAviso" hidden style="margin-bottom:18px;border-color:var(--warn)">Para usar a ficha, atualize o banco: abra o <b>SQL Editor</b> do Supabase e execute novamente o arquivo <b>supabase.sql</b>.</div>
+    <section class="card" id="fHead"></section>
+    <div class="ficha-grid">
+      <section class="card">
+        <h2>Observações</h2>
+        <form id="oForm" autocomplete="off">
+          <label for="oTexto">Nova observação</label>
+          <textarea id="oTexto" required maxlength="2000" placeholder="Registre informações importantes sobre este gerente"></textarea>
+          <div class="row"><button class="btn primary" type="submit">Salvar observação</button></div>
+        </form>
+        <div class="list" id="oList" style="margin-top:18px"></div>
+      </section>
+      <section class="card">
+        <h2 id="iTitle">Clientes indicados</h2>
+        <form id="iForm" autocomplete="off">
+          <input type="hidden" id="iId">
+          <label for="iEmpresa">Nome da empresa</label>
+          <input id="iEmpresa" required maxlength="160">
+          <label for="iResp">Nome do responsável</label>
+          <input id="iResp" required maxlength="120">
+          <div class="two">
+            <div><label for="iCnpj">CNPJ</label><input id="iCnpj" required inputmode="numeric" placeholder="00.000.000/0000-00" maxlength="18"></div>
+            <div><label for="iCep">CEP</label><input id="iCep" required inputmode="numeric" placeholder="00000-000" maxlength="9"></div>
+          </div>
+          <div class="row">
+            <button class="btn primary" type="submit">Salvar cliente indicado</button>
+            <button class="btn" type="button" id="iCancel" hidden>Cancelar edição</button>
+          </div>
+        </form>
+        <div class="list" id="iList" style="margin-top:18px"></div>
+      </section>
+    </div>
+    <section class="card">
+      <h2>Histórico de visitas</h2>
+      <div class="list" id="hList" style="margin-top:14px"></div>
+    </section>
+  </main>
+
+  </div>
+ </div>
 </div>
+<footer class="foot">Desenvolvido por Wagner Borges</footer>
 </div>
 
 <dialog id="dlg">
@@ -266,22 +350,35 @@ let db = { gerentes: [], visitas: [] };
 /* ---------- Armazenamento ---------- */
 let me = null, sb;
 // >>> PREENCHA estas duas linhas com os dados do seu projeto Supabase <<<
-const SUPABASE_URL = "https://jdzzsxcrpcpgffomugss.supabase.co";
-const SUPABASE_KEY = "sb_publishable_VOmyduiMfp1mbBUjsNnsbw_p5ldTzIX";
+const SUPABASE_URL = "https://yinecobgclbxmthfjhxq.supabase.co";
+const SUPABASE_KEY = "sb_publishable_EmM3baJkqHt_S1uo1Xr3Lw_09pAQl1q";
 
 function dbErr(error){
   if(/JWT|expired|not authenticated/i.test(error.message)){ showAuth(); return new Error("Sessão expirada. Entre novamente."); }
+  if(/does not exist|schema cache|Could not find the table/i.test(error.message))
+    return new Error("Banco desatualizado: execute novamente o arquivo supabase.sql no SQL Editor do Supabase.");
+  if(/failed to fetch|networkerror|load failed/i.test(error.message))
+    return new Error("Sem conexão com o Supabase. Verifique a internet, VPN, antivírus ou bloqueador de anúncios, e se o projeto está ativo no painel do Supabase.");
   return new Error(error.message);
 }
 // Traduz as operações do sistema para o banco de dados Supabase
 async function api(method, url, b){
   const ok = r => { if(r.error) throw dbErr(r.error); return r.data; };
   if(url === "/api/data"){
-    const [g, v] = await Promise.all([
+    const [g, v, o, i] = await Promise.all([
       sb.from("gerentes").select("id,nome,tel,banco"),
-      sb.from("visitas").select("id,gerente_id,data,hora,status,obs")
+      sb.from("visitas").select("id,gerente_id,data,hora,status,obs"),
+      sb.from("observacoes").select("id,gerente_id,texto,criado_em"),
+      sb.from("indicados").select("id,gerente_id,empresa,responsavel,cnpj,cep")
     ]);
-    return { gerentes: ok(g), visitas: ok(v).map(x => ({ id: x.id, gerenteId: x.gerente_id, data: x.data, hora: x.hora || "", status: x.status, obs: x.obs || "" })) };
+    const fichaOk = !o.error && !i.error; // tolera banco ainda sem as tabelas da ficha
+    return {
+      gerentes: ok(g),
+      visitas: ok(v).map(x => ({ id: x.id, gerenteId: x.gerente_id, data: x.data, hora: x.hora || "", status: x.status, obs: x.obs || "" })),
+      observacoes: fichaOk ? o.data.map(x => ({ id: x.id, gerenteId: x.gerente_id, texto: x.texto, criadoEm: x.criado_em })) : [],
+      indicados: fichaOk ? i.data.map(x => ({ id: x.id, gerenteId: x.gerente_id, empresa: x.empresa, responsavel: x.responsavel, cnpj: x.cnpj || "", cep: x.cep || "" })) : [],
+      fichaOk
+    };
   }
   const id = url.split("/")[3];
   if(url.startsWith("/api/gerentes"))
@@ -290,6 +387,12 @@ async function api(method, url, b){
   if(url.startsWith("/api/visitas"))
     return ok(method === "DELETE" ? await sb.from("visitas").delete().eq("id", id)
       : await sb.from("visitas").upsert({ id: b.id, gerente_id: b.gerenteId, data: b.data, hora: b.hora, status: b.status, obs: b.obs }));
+  if(url.startsWith("/api/observacoes"))
+    return ok(method === "DELETE" ? await sb.from("observacoes").delete().eq("id", id)
+      : await sb.from("observacoes").insert({ id: b.id, gerente_id: b.gerenteId, texto: b.texto }));
+  if(url.startsWith("/api/indicados"))
+    return ok(method === "DELETE" ? await sb.from("indicados").delete().eq("id", id)
+      : await sb.from("indicados").upsert({ id: b.id, gerente_id: b.gerenteId, empresa: b.empresa, responsavel: b.responsavel, cnpj: b.cnpj, cep: b.cep }));
 }
 async function refresh(){ db = await api("GET", "/api/data"); renderAll(); }
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
@@ -299,7 +402,7 @@ const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOff
 const fmtDate = d => d ? d.split("-").reverse().join("/") : "";
 function toast(msg){
   const t = $("#toast"); t.textContent = msg; t.classList.add("show");
-  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2200);
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), Math.max(2200, msg.length * 60));
 }
 function confirmBox(msg, label="Excluir"){
   return new Promise(res => {
@@ -327,6 +430,8 @@ $("#themeBtn").onclick = () => setTheme(document.documentElement.dataset.theme =
 document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
   document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x === b));
   $("#view-visitas").hidden = b.dataset.view !== "visitas";
+  $("#view-dashboard").hidden = b.dataset.view !== "dashboard";
+  $("#view-ficha").hidden = true;
   $("#view-gerentes").hidden = b.dataset.view !== "gerentes";
 });
 
@@ -372,6 +477,7 @@ function renderG(){
       <div class="info"><div class="name">${esc(g.nome)}</div>
       <div class="meta"><span class="dot" style="background:${BANK_COLOR[g.banco]}"></span>${esc(g.banco)} • ${esc(g.tel)} • ${total} visita(s)</div></div>
       <div class="acts">
+        <button class="btn sm primary" data-a="ficha" data-id="${g.id}">Abrir ficha</button>
         <button class="btn sm" data-a="visit" data-id="${g.id}">Agendar visita</button>
         <button class="btn sm" data-a="edit" data-id="${g.id}">Editar</button>
         <button class="btn sm danger" data-a="del" data-id="${g.id}">Excluir</button>
@@ -382,6 +488,7 @@ $("#gList").onclick = e => {
   const b = e.target.closest("button"); if(!b) return;
   if(b.dataset.a === "edit") editG(b.dataset.id);
   if(b.dataset.a === "del") delG(b.dataset.id);
+  if(b.dataset.a === "ficha") abrirFicha(b.dataset.id);
   if(b.dataset.a === "visit"){
     document.querySelector('[data-view="visitas"]').click();
     $("#vGerente").value = b.dataset.id; $("#vData").focus();
@@ -466,7 +573,127 @@ function renderSelect(){
     : `<option value="">Cadastre um gerente primeiro</option>`;
   if(cur) $("#vGerente").value = cur;
 }
-function renderAll(){ renderStats(); renderSelect(); renderG(); renderV(); }
+function renderD(){
+  const hoje = today();
+  const prox = db.visitas.filter(v => v.status === "Agendada")
+    .map(v => ({ v, g: db.gerentes.find(x => x.id === v.gerenteId) })).filter(x => x.g)
+    .sort((a,b) => (a.v.data + a.v.hora).localeCompare(b.v.data + b.v.hora)).slice(0, 6);
+  $("#dProx").innerHTML = prox.length ? prox.map(({v,g}) => `<div class="item" style="--bk:${BANK_COLOR[g.banco]}">
+      <span class="av">${ini(g.nome)}</span>
+      <div class="info"><div class="name">${esc(g.nome)}${v.data < hoje ? ' <span class="badge atrasada">Atrasada</span>' : ""}</div>
+      <div class="meta"><span class="dot" style="background:${BANK_COLOR[g.banco]}"></span>${esc(g.banco)} • ${fmtDate(v.data)}${v.hora ? " às " + v.hora : ""}</div></div></div>`).join("")
+    : `<div class="empty">Nenhuma visita agendada no momento.</div>`;
+  const bancos = Object.keys(BANK_COLOR), cont = b => db.gerentes.filter(g => g.banco === b).length;
+  const max = Math.max(1, ...bancos.map(cont));
+  $("#dBancos").innerHTML = bancos.map(b => `<div class="bar" style="--bk:${BANK_COLOR[b]}"><span>${b}</span>
+    <div class="tr"><i style="width:${cont(b) / max * 100}%"></i></div><b>${cont(b)}</b></div>`).join("");
+}
+function renderAll(){ renderStats(); renderSelect(); renderG(); renderV(); renderD(); if(!$("#view-ficha").hidden) renderF(); }
+
+/* ---------- Ficha do gerente ---------- */
+let fichaId = null;
+const dtHora = iso => iso ? new Date(iso).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }) : "";
+function cnpjValido(c){
+  c = c.replace(/\D/g, ""); if(c.length !== 14 || /^(\d)\1+$/.test(c)) return false;
+  const dv = n => { let s = 0, p = n - 7; for(let i = 0; i < n; i++){ s += +c[i] * p--; if(p < 2) p = 9; } const r = s % 11; return r < 2 ? 0 : 11 - r; };
+  return dv(12) === +c[12] && dv(13) === +c[13];
+}
+const maskCnpj = v => v.replace(/\D/g, "").slice(0, 14).replace(/^(\d{2})(\d)/, "$1.$2").replace(/^(\d{2})\.(\d{3})(\d)/, "$1.$2.$3").replace(/\.(\d{3})(\d)/, ".$1/$2").replace(/(\d{4})(\d)/, "$1-$2");
+const maskCep = v => v.replace(/\D/g, "").slice(0, 8).replace(/^(\d{5})(\d)/, "$1-$2");
+$("#iCnpj").addEventListener("input", e => e.target.value = maskCnpj(e.target.value));
+$("#iCep").addEventListener("input", e => e.target.value = maskCep(e.target.value));
+
+function abrirFicha(id){
+  fichaId = id;
+  ["dashboard", "gerentes", "visitas"].forEach(v => $("#view-" + v).hidden = true);
+  $("#view-ficha").hidden = false;
+  document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x.dataset.view === "gerentes"));
+  $("#oForm").reset(); resetI(); renderF(); window.scrollTo({ top: 0 });
+}
+$("#fVoltar").onclick = () => document.querySelector('[data-view="gerentes"]').click();
+$("#fHead").onclick = e => {
+  const b = e.target.closest("button"); if(!b) return;
+  if(b.dataset.a === "agendar"){ document.querySelector('[data-view="visitas"]').click(); $("#vGerente").value = fichaId; $("#vData").focus(); }
+  if(b.dataset.a === "editar"){ document.querySelector('[data-view="gerentes"]').click(); editG(fichaId); }
+};
+
+function renderF(){
+  const g = db.gerentes.find(x => x.id === fichaId);
+  if(!g){ document.querySelector('[data-view="gerentes"]').click(); return; }
+  const cor = BANK_COLOR[g.banco];
+  const vs = db.visitas.filter(v => v.gerenteId === g.id).sort((a,b) => (b.data + b.hora).localeCompare(a.data + a.hora));
+  const obs = (db.observacoes || []).filter(o => o.gerenteId === g.id).sort((a,b) => (b.criadoEm || "").localeCompare(a.criadoEm || ""));
+  const ind = (db.indicados || []).filter(i => i.gerenteId === g.id);
+  $("#fAviso").hidden = db.fichaOk !== false;
+  $("#fHead").innerHTML = `<div class="fh">
+    <span class="av lg" style="background:${cor}22;color:var(--accent)">${ini(g.nome)}</span>
+    <div><div class="fname">${esc(g.nome)}</div>
+      <div class="meta"><span class="dot" style="background:${cor}"></span>${esc(g.banco)} • ${esc(g.tel)}</div></div>
+    <div class="fstats">
+      <div><b>${vs.length}</b><span>Visitas</span></div>
+      <div><b>${vs.filter(v => v.status === "Realizada").length}</b><span>Realizadas</span></div>
+      <div><b>${vs.filter(v => v.status === "Agendada").length}</b><span>Agendadas</span></div>
+      <div><b>${ind.length}</b><span>Indicados</span></div>
+    </div>
+    <div class="acts"><button class="btn sm primary" data-a="agendar">Agendar visita</button>
+      <button class="btn sm" data-a="editar">Editar gerente</button></div></div>`;
+  $("#oList").innerHTML = obs.length ? obs.map(o => `<div class="item" style="--bk:${cor}"><div class="info">
+      <div class="meta">${dtHora(o.criadoEm)}</div><div class="otext">${esc(o.texto)}</div></div>
+      <div class="acts"><button class="btn sm danger" data-id="${o.id}">Excluir</button></div></div>`).join("")
+    : `<div class="empty">Nenhuma observação registrada.</div>`;
+  $("#iList").innerHTML = ind.length ? ind.map(i => `<div class="item" style="--bk:${cor}"><span class="av">${ini(i.empresa)}</span>
+      <div class="info"><div class="name">${esc(i.empresa)}</div>
+      <div class="meta">Responsável: ${esc(i.responsavel)}</div>
+      <div class="meta">CNPJ ${esc(i.cnpj)} • CEP ${esc(i.cep)}</div></div>
+      <div class="acts"><button class="btn sm" data-a="iedit" data-id="${i.id}">Editar</button>
+      <button class="btn sm danger" data-a="idel" data-id="${i.id}">Excluir</button></div></div>`).join("")
+    : `<div class="empty">Nenhum cliente indicado cadastrado.</div>`;
+  $("#hList").innerHTML = vs.length ? vs.map(v => {
+    const late = v.status === "Agendada" && v.data < today();
+    return `<div class="item" style="--bk:${cor}"><div class="info">
+      <div class="name">${fmtDate(v.data)}${v.hora ? " às " + v.hora : ""} <span class="badge ${late ? "atrasada" : v.status.toLowerCase()}">${late ? "Atrasada" : v.status}</span></div>
+      ${v.obs ? `<div class="note">${esc(v.obs)}</div>` : ""}</div></div>`;
+  }).join("") : `<div class="empty">Nenhuma visita registrada para este gerente.</div>`;
+}
+
+$("#oForm").onsubmit = async e => {
+  e.preventDefault();
+  const texto = $("#oTexto").value.trim(); if(!texto) return;
+  try{ await api("POST", "/api/observacoes", { id: uid(), gerenteId: fichaId, texto }); $("#oForm").reset(); await refresh(); toast("Observação salva."); }
+  catch(err){ toast(err.message); }
+};
+$("#oList").onclick = async e => {
+  const b = e.target.closest("button"); if(!b) return;
+  if(!await confirmBox("Excluir esta observação?")) return;
+  try{ await api("DELETE", "/api/observacoes/" + b.dataset.id); await refresh(); toast("Observação excluída."); }
+  catch(err){ toast(err.message); }
+};
+
+function resetI(){ $("#iForm").reset(); $("#iId").value = ""; $("#iCancel").hidden = true; $("#iTitle").textContent = "Clientes indicados"; }
+$("#iCancel").onclick = resetI;
+$("#iForm").onsubmit = async e => {
+  e.preventDefault();
+  const x = { id: $("#iId").value || uid(), gerenteId: fichaId, empresa: $("#iEmpresa").value.trim(), responsavel: $("#iResp").value.trim(),
+    cnpj: $("#iCnpj").value.trim(), cep: $("#iCep").value.trim() };
+  if(!cnpjValido(x.cnpj)) return toast("CNPJ inválido. Confira os 14 dígitos.");
+  if(x.cep.replace(/\D/g, "").length !== 8) return toast("CEP inválido. Informe os 8 dígitos.");
+  try{ await api("POST", "/api/indicados", x); resetI(); await refresh(); toast("Cliente indicado salvo."); }
+  catch(err){ toast(err.message); }
+};
+$("#iList").onclick = async e => {
+  const b = e.target.closest("button"); if(!b) return;
+  if(b.dataset.a === "iedit"){
+    const i = db.indicados.find(x => x.id === b.dataset.id); if(!i) return;
+    $("#iId").value = i.id; $("#iEmpresa").value = i.empresa; $("#iResp").value = i.responsavel;
+    $("#iCnpj").value = i.cnpj; $("#iCep").value = i.cep;
+    $("#iTitle").textContent = "Editar cliente indicado"; $("#iCancel").hidden = false; $("#iEmpresa").focus();
+  }
+  if(b.dataset.a === "idel"){
+    if(!await confirmBox("Excluir este cliente indicado?")) return;
+    try{ await api("DELETE", "/api/indicados/" + b.dataset.id); await refresh(); toast("Cliente indicado excluído."); }
+    catch(err){ toast(err.message); }
+  }
+};
 
 /* ---------- Login (Supabase) ---------- */
 $("#authLogo").src = document.querySelector(".brand img").src;
@@ -483,7 +710,7 @@ function showRec(){
 async function enter(user){
   me = { username: user.email }; $("#whoami").textContent = user.email;
   $("#auth").hidden = true; $("#app").hidden = false; $("#aUser").value = ""; $("#authErr").textContent = "";
-  document.querySelector('[data-view="gerentes"]').click();
+  document.querySelector('[data-view="dashboard"]').click();
   resetV(); resetG();
   try{ await refresh(); }catch(err){ toast(err.message); }
 }
