@@ -13,24 +13,32 @@ supabase.sql            tabelas e regras de segurança do banco
 css/styles.css          todo o visual (claro e escuro)
 js/config.js            URL e chave do Supabase  <- único arquivo para editar
 js/logic.js             regras e cálculos (CNPJ, gráficos, mensagens de erro)
-js/utils.js             funções de apoio (aviso, confirmação, carregamento)
-js/data.js              comunicação com o Supabase
+js/utils.js             funções de apoio (aviso, confirmação, carregamento, aviso de duplicado)
+js/paginacao.js         paginação das listas (10, 25 ou 50 por página)
+js/data.js              comunicação com o Supabase (lê tudo em lotes; busca duplicados)
 js/dashboard.js         indicadores, lembretes, gráficos, exportar Excel
 js/gerentes.js          cadastro e lista de gerentes
 js/visitas.js           visitas e calendário
 js/ficha.js             ficha do gerente (observações, indicados, histórico)
+js/relatorios.js        relatórios mensais e ficha para impressão / PDF
 js/app.js               menu, tema, carregamento, instalação do app
 js/auth.js              login, recuperar senha, inicialização
 assets/                 logotipo (SVG), ícones do aplicativo e do navegador
 tests/                  testes automáticos (opcionais)
 ```
 
+## Recursos
+
+- **Aviso de duplicados:** ao sair do campo (telefone e e-mail do gerente, CNPJ do cliente indicado) e ao salvar, o sistema avisa quem já usa o mesmo dado e pergunta se quer salvar mesmo assim. É só um aviso, não bloqueia. E-mails são guardados em minúsculas.
+- **Muitos dados:** o sistema lê as tabelas em lotes de 1.000 linhas (o Supabase corta em ~1.000 por pedido) até 50.000 por tabela; acima disso aparece um aviso no topo. As listas têm paginação.
+- **Relatórios em PDF:** menu Relatórios (mensal por banco ou por gerente) e botão "Imprimir ficha" na ficha do gerente. O PDF é gerado pelo navegador: em "Destino", escolha "Salvar como PDF".
+
 ## Publicar (GitHub Pages)
 
 1. Envie o conteúdo desta pasta para a raiz do repositório (Add file > Upload files, arrastando os arquivos e as pastas).
 2. Em Settings > Pages, deixe `main` e `/ (root)`.
 3. Para trocar o Supabase, edite só `js/config.js`. Use sempre a chave `sb_publishable_...`.
-4. Se mudar o banco, rode o `supabase.sql` de novo no SQL Editor (ele pode ser repetido).
+4. Se mudar o banco, rode o `supabase.sql` de novo no SQL Editor (ele pode ser repetido e não apaga dados).
 
 ## Instalar no celular
 

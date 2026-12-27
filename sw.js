@@ -1,7 +1,7 @@
 /* Service worker: deixa o sistema instalável e abre a "casca" mesmo sem internet.
    Os dados vêm sempre do Supabase (não são guardados aqui). Arquivos do próprio site:
    rede primeiro, para as atualizações chegarem logo; cache só se a rede falhar. */
-const CACHE = "gv-v1";
+const CACHE = "gv-v2";
 const CASCA = [
   "./",
   "index.html",
@@ -10,11 +10,13 @@ const CASCA = [
   "js/config.js",
   "js/logic.js",
   "js/utils.js",
+  "js/paginacao.js",
   "js/data.js",
   "js/dashboard.js",
   "js/gerentes.js",
   "js/visitas.js",
   "js/ficha.js",
+  "js/relatorios.js",
   "js/app.js",
   "js/auth.js",
   "assets/logo.svg",

@@ -98,3 +98,16 @@ alter table public.gerentes
   add column if not exists agencia text check (char_length(agencia) <= 20),
   add column if not exists cargo   text check (char_length(cargo)   <= 80),
   add column if not exists regiao  text check (char_length(regiao)  <= 80);
+
+
+-- =====================================================================
+-- Atualização: aviso de duplicados e buscas mais rápidas
+-- (e-mails passam a ser guardados em minúsculas, para a comparação funcionar)
+-- =====================================================================
+update public.gerentes set email = lower(trim(email))
+  where email is not null and email <> lower(trim(email));
+
+create index if not exists gerentes_tel_idx   on public.gerentes (tel);
+create index if not exists gerentes_email_idx on public.gerentes (email);
+create index if not exists indicados_cnpj_idx on public.indicados (cnpj);
+create index if not exists visitas_data_idx   on public.visitas (data);
